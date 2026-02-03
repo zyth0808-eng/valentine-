@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be My Valentine?</title>
+  <!-- Link the main stylesheet for this page -->
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    /*
+     * Optional update check. This script attempts to fetch a JSON file from
+     * GitHub that contains version information and a friendly update message.
+     * If the version numbers don't match, an alert will notify the visitor.
+     */
+    (async function checkForUpdates() {
+      const currentVersion = '1.0';
+      const versionUrl = 'https://raw.githubusercontent.com/ivysone/Will-you-be-my-Valentine-/main/version.json';
+      try {
+        const response = await fetch(versionUrl);
+        if (response.ok) {
+          const data = await response.json();
+          if (data.version && data.version !== currentVersion) {
+            alert(data.updateMessage || 'A new version of this site is available!');
+          }
+        }
+      } catch (err) {
+        console.warn('Could not check for updates:', err);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>Will you be my Valentine?</h1>
+    <div class="buttons">
+      <button class="yes-button" onclick="handleYesClick()">Yes</button>
+      <button class="no-button" onclick="handleNoClick()">No</button>
+    </div>
+    <div class="gif_container">
+      <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenZyZHI5OXM2eW95b3pmMG40cWVrMDhtNjVuM3A4dGNxa2g2dSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/VM1fcpu2bKs1e2Kdbj/giphy.gif" alt="Cute GIF">
+    </div>
+  </div>
+  <!-- Include the JavaScript for button interactions -->
+  <script src="script.js"></script>
+</body>
+</html>
